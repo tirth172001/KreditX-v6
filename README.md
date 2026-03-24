@@ -1,73 +1,49 @@
-# React + TypeScript + Vite
+# KreditX Hosted EMI Prototype
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Mobile-first React prototype of the KreditX hosted EMI journey that starts from merchant checkout and continues through:
 
-Currently, two official plugins are available:
+- EMI selection from merchant checkout
+- editable prefilled detail collection
+- 30-second eligibility loading simulation
+- lender offer selection with loan or down-payment split
+- Aadhaar redirect guidance
+- selfie guidance, capture, and processing
+- UPI Autopay setup through Beam-style approval
+- final review with OTP confirmation
+- success state with prototype restart for down payment
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- React 19 + TypeScript
+- Vite
+- Tailwind CSS v4
+- shadcn UI primitives
+- Inter Display typography
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Verify
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run lint
+npm run build
 ```
+
+## Key Files
+
+- `src/App.tsx`: all prototype screens, drawers, and step transitions
+- `src/lib/emi-flow.ts`: session types, mock API contracts, offer catalogue, and calculation helpers
+- `skills/`: reusable Codex skills for this EMI domain
+- `docs/agent-prompts.md`: prompts for the flow, design, integration, and QA agents
+
+## Prototype Notes
+
+- Session state is persisted in `localStorage` under `kreditx-emi-prototype-v1`.
+- Eligibility loading is intentionally fixed to 30 seconds.
+- DigiLocker and Beam are represented as hosted pre/post states with simulated returns.
+- The final CTA restarts the flow instead of handing off to merchant payment.

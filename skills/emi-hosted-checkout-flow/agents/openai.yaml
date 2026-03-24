@@ -1,0 +1,4 @@
+interface:
+  display_name: "EMI Hosted Checkout"
+  short_description: "Work on the KreditX hosted EMI checkout journey"
+  default_prompt: "Use the hosted EMI flow skill to design or implement the green mobile-first checkout journey from merchant EMI selection through OTP and prototype success restart."

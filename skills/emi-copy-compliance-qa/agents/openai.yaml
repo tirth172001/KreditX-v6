@@ -1,0 +1,4 @@
+interface:
+  display_name: "EMI Copy And QA"
+  short_description: "Refine customer copy and QA rules for the EMI journey"
+  default_prompt: "Use the EMI copy and QA skill to improve disclosures, CTA language, alternate-offer reasons, error messages, and acceptance coverage for the hosted EMI flow."

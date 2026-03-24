@@ -1,0 +1,4 @@
+interface:
+  display_name: "EMI KYC And Mandate"
+  short_description: "Work on DigiLocker, selfie, Beam, and OTP steps"
+  default_prompt: "Use the EMI KYC and mandate skill to update DigiLocker launch and return states, selfie capture behavior, Beam UPI mandate handling, and OTP confirmation in the hosted EMI journey."
